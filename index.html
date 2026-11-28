@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador Avanzado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Buscador avanzado</h1>
+    <p>Llena las casillas y a la derecha aparece la búsqueda lista para usar.</p>
+  </header>
+
+  <div class="layout">
+    <!-- Columna izquierda: formulario -->
+    <div class="side" id="form">
+    <section>
+      <h2 class="t-kw">1 · Palabras clave</h2>
+      <div class="grid kw" id="kw"></div>
+      <p class="hint">AND = ambas, OR = una u otra, NOT = excluir (se escribe como -palabra, porque Google no entiende NOT).</p>
+    </section>
+
+    <section>
+      <h2 class="t-flt">2 · Filtros</h2>
+      <div class="grid flt" id="flt"></div>
+      <div class="grid extra" id="extra"></div>
+
+      <div class="form-actions">
+        <button id="buscar" class="btn" type="button">🔍 Buscar</button>
+        <button id="reset" class="btn alt" type="button">Reiniciar filtros</button>
+        <button id="save" class="btn dark" type="button">Guardar búsqueda</button>
+      </div>
+    </section>
+    </div>
+
+    <!-- Columna derecha: resultado -->
+    <div class="side">
+      <section class="result">
+        <h2 class="t-res">Consulta generada</h2>
+        <output id="query" class="query big"></output>
+      </section>
+
+      <section>
+        <h2 class="t-warn">Avisos y sugerencias</h2>
+        <p id="warn" class="warn"></p>
+      </section>
+
+      <section>
+        <div class="actions">
+          <button id="copy" class="btn" type="button">📋 Copiar</button>
+          <a id="go-google" class="btn" target="_blank" rel="noopener">▶ Buscar en Google</a>
+          <a id="go-scholar" class="btn alt" target="_blank" rel="noopener">▶ Google Académico</a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-sch">Versión para Google Académico</h2>
+        <output id="academico" class="query"></output>
+        <p class="hint">Google Académico usa palabras clave, materia, autor y años. El idioma solo se aplica con los botones.</p>
+        <p class="hint saved" id="saved" hidden>Tienes una búsqueda guardada. <button id="load" class="link" type="button">Cargarla</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="listas.js"></script>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
